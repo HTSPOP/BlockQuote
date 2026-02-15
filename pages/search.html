@@ -1,0 +1,183 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        /* Animated Header */
+        .search-header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeSlide 0.8s ease;
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Glass Cards */
+        .result-card {
+            width: 250px;
+            padding: 25px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            text-decoration: none;
+            color: #222;
+            transition: 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .result-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            font-size: 18px;
+            margin-top: 40px;
+            animation: fadeSlide 0.6s ease;
+        }
+
+        .highlight {
+            background: yellow;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+    <div class="container">
+        <div class="nav-content">
+
+            <!-- Logo -->
+            <div class="logo">
+                <a href="../index.html">
+                    <img src="../images/logo.png" alt="Readers Cafe Logo">
+                    Readers Cafe
+                </a>
+            </div>
+
+            <!-- Right Side Actions -->
+            <div class="nav-actions">
+
+                <!-- Search -->
+                <div class="search-wrapper">
+                    <form action="search.html" method="GET">
+                        <input type="text" name="query" placeholder="Search books..." required>
+                        <span>🔍</span>
+                    </form>
+                </div>
+
+                <!-- Cart -->
+                <a href="cart.html" class="cart-btn">🛒</a>
+
+            </div>
+
+        </div>
+    </div>
+</header>
+
+
+    <section class="page-section">
+
+        <div class="search-header">
+            <h1>Search Results</h1>
+            <p>Results for: <strong id="searchTerm"></strong></p>
+        </div>
+
+        <div class="grid" id="resultsContainer">
+
+            <a href="Fantasy/magic-kingdom.html" class="result-card" data-title="Magic Kingdom">
+                <h3>Magic Kingdom</h3>
+                <span>Fantasy</span>
+            </a>
+
+            <a href="Fantasy/dragon-realm.html" class="result-card" data-title="Dragon Realm">
+                <h3>Dragon Realm</h3>
+                <span>Fantasy</span>
+            </a>
+
+            <a href="Fantasy/shadow-empire.html" class="result-card" data-title="Shadow Empire">
+                <h3>Shadow Empire</h3>
+                <span>Fantasy</span>
+            </a>
+
+            <a href="Fantasy/lost-wizard.html" class="result-card" data-title="Lost Wizard">
+                <h3>Lost Wizard</h3>
+                <span>Fantasy</span>
+            </a>
+
+            <a href="Fantasy/fire-crown.html" class="result-card" data-title="Fire Crown">
+                <h3>Fire Crown</h3>
+                <span>Fantasy</span>
+            </a>
+
+        </div>
+
+        <div class="no-results" id="noResults" style="display:none;">
+            No books found 😔
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        © 2026 Readers Cafe
+    </footer>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const query = params.get("query")?.toLowerCase() || "";
+
+        document.getElementById("searchTerm").innerHTML =
+            `<span class="highlight">${query}</span>`;
+
+        const cards = document.querySelectorAll(".result-card");
+        let matchFound = false;
+
+        cards.forEach(card => {
+            const title = card.dataset.title.toLowerCase();
+
+            if (title.includes(query)) {
+                matchFound = true;
+
+                const original = card.dataset.title;
+                const highlighted = original.replace(
+                    new RegExp(query, "gi"),
+                    match => `<span class="highlight">${match}</span>`
+                );
+
+                card.querySelector("h3").innerHTML = highlighted;
+            } else {
+                card.style.display = "none";
+            }
+        });
+
+        if (!matchFound) {
+            document.getElementById("noResults").style.display = "block";
+        }
+    </script>
+
+</body>
+
+</html>

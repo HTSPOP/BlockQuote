@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout - Readers Cafe</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <div class="logo">
+                <a href="../../index.html">
+                    <img src="../../images/logo.png" alt="Readers Cafe Logo">
+                    <span>Readers Cafe</span>
+                </a>
+            </div>
+
+
+            <ul class="menu">
+                <li><a href="fiction.html">Browse Books</a></li>
+                <li><a href="cart.html">Cart</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- CHECKOUT SECTION -->
+    <section class="checkout-wrapper">
+
+        <h1 class="checkout-title">Checkout</h1>
+
+        <div class="checkout-box">
+
+            <!-- Billing Form -->
+            <div class="billing-section">
+                <h2>Billing Details</h2>
+
+                <form>
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="email" placeholder="Email Address" required>
+                    <input type="text" placeholder="Phone Number" required>
+                    <input type="text" placeholder="Address" required>
+                    <input type="text" placeholder="City" required>
+                    <input type="text" placeholder="Postal Code" required>
+                </form>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="order-summary">
+                <h2>Order Summary</h2>
+
+                <div class="summary-item">
+                    <span>Magic Kingdom</span>
+                    <span>₹499</span>
+                </div>
+
+                <div class="summary-item">
+                    <span>Dragon Realm</span>
+                    <span>₹599</span>
+                </div>
+
+                <hr>
+
+                <div class="summary-total">
+                    <strong>Total</strong>
+                    <strong>₹1098</strong>
+                </div>
+
+                <button class="checkout-btn">
+                    Place Order
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        <p>© 2026 Readers Cafe. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>
